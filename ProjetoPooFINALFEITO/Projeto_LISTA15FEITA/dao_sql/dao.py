@@ -21,6 +21,13 @@ class DAO(ABC):
         cursor.execute(sql, params)
         return cursor
 
+    def _adicionar_coluna(self, tabela, coluna, definicao):
+        # Migração simples: bancos criados antes de uma nova funcionalidade
+        # não têm a coluna nova, então ela é criada apenas se estiver faltando.
+        colunas = [row[1] for row in self._execute(f"PRAGMA table_info({tabela})").fetchall()]
+        if coluna not in colunas:
+            self._execute(f"ALTER TABLE {tabela} ADD COLUMN {coluna} {definicao}")
+
     @abstractmethod
     def inserir(self, obj):
         pass

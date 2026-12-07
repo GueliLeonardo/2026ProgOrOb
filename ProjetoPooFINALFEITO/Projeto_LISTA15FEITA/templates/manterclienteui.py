@@ -2,6 +2,7 @@ import streamlit as st
 import pandas as pd
 import time
 from service import Service
+from templates.fotoui import FotoUI
 
 class ManterClienteUI:
     def main():
@@ -24,9 +25,10 @@ class ManterClienteUI:
         email = st.text_input("Informe o e-mail")
         fone = st.text_input("Informe o fone")
         senha = st.text_input("Informe a senha", type="password")
+        foto = FotoUI.escolher("Foto (opcional)", "foto_cliente_inserir")
         if st.button("Inserir"):
             try:
-                Service.cliente_inserir(nome, email, fone, senha)
+                Service.cliente_inserir(nome, email, fone, senha, foto)
                 st.success("Cliente inserido com sucesso")
                 time.sleep(2)
                 st.rerun()
@@ -41,10 +43,12 @@ class ManterClienteUI:
             email = st.text_input("Novo e-mail", op.get_email())
             fone = st.text_input("Novo fone", op.get_fone())
             senha = st.text_input("Nova senha", op.get_senha(), type="password")
+            FotoUI.mostrar(op.get_foto(), "Foto atual")
+            foto = FotoUI.escolher("Nova foto (deixe vazio para manter a atual)", f"foto_cliente_atualizar_{op.get_id()}")
             if st.button("Atualizar"):
                 try:
                     id = op.get_id()
-                    Service.cliente_atualizar(id, nome, email, fone, senha)
+                    Service.cliente_atualizar(id, nome, email, fone, senha, foto)
                     st.success("Cliente atualizado com sucesso")
                     time.sleep(2)
                     st.rerun()                

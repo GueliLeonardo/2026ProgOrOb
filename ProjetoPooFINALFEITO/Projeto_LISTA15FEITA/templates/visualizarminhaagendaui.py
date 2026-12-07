@@ -2,10 +2,10 @@ import streamlit as st
 import pandas as pd
 from service import Service
 
-class VisualizarMeusServicosUI:
+class VisualizarMinhaAgendaUI:
     def main():
-        st.header("Meus Serviços")
-        horarios = Service.horario_visualizar_meus_servicos(st.session_state["usuario_id"])
+        st.header("Minha Agenda")
+        horarios = Service.horario_visualizar_minha_agenda(st.session_state["usuario_id"])
         if len(horarios) == 0: st.write("Nenhum horário cadastrado")
         else:
             dic = []
@@ -17,7 +17,7 @@ class VisualizarMeusServicosUI:
                 if servico != None: servico = servico.get_descricao()
                 if profissional != None: profissional = profissional.get_nome()
                 dic.append({"id" : obj.get_id(), "data" : obj.get_data(),
-                "confirmado" : obj.get_confirmado(), "cliente" : cliente,
+                "confirmado" : obj.get_confirmado(), "pago" : obj.get_pago(), "cliente" : cliente,
                 "serviço" : servico, "profissional" : profissional})
             df = pd.DataFrame(dic)
             st.dataframe(df)

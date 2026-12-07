@@ -26,7 +26,7 @@ class ManterHorarioUI:
                 if servico != None: servico = servico.get_descricao()
                 if profissional != None: profissional = profissional.get_nome()
                 dic.append({"id" : obj.get_id(), "data" : obj.get_data(),
-                "confirmado" : obj.get_confirmado(), "cliente" : cliente,
+                "confirmado" : obj.get_confirmado(), "pago" : obj.get_pago(), "cliente" : cliente,
                 "serviço" : servico, "profissional" : profissional})
             df = pd.DataFrame(dic)
             st.dataframe(df)

@@ -8,6 +8,7 @@ class Horario:
         self.set_id_cliente(0)
         self.set_id_servico(0)
         self.set_id_profissional(0)
+        self.set_pago(False)
 
     def __str__(self):
         return f"{self.__id} - {self.__data.strftime('%d/%m/%Y %H:%M')} - {self.__confirmado}"
@@ -18,6 +19,7 @@ class Horario:
     def get_id_cliente(self): return self.__id_cliente
     def get_id_servico(self): return self.__id_servico
     def get_id_profissional(self): return self.__id_profissional
+    def get_pago(self): return self.__pago
 
     def set_id(self, id): self.__id = id
     def set_data(self, data):
@@ -27,11 +29,13 @@ class Horario:
     def set_id_cliente(self, id_cliente): self.__id_cliente = id_cliente
     def set_id_servico(self, id_servico): self.__id_servico = id_servico
     def set_id_profissional(self, id_profissional): self.__id_profissional = id_profissional
+    def set_pago(self, pago): self.__pago = bool(pago)
 
     def to_json(self):
         dic = {"id":self.__id, "data":self.__data.strftime("%d/%m/%Y %H:%M"), \
             "confirmado":self.__confirmado, "id_cliente":self.__id_cliente,   \
-            "id_servico":self.__id_servico, "id_profissional":self.__id_profissional
+            "id_servico":self.__id_servico, "id_profissional":self.__id_profissional, \
+            "pago":self.__pago
         }
         return dic
 
@@ -42,5 +46,6 @@ class Horario:
         horario.set_id_cliente(dic["id_cliente"])
         horario.set_id_servico(dic["id_servico"])
         horario.set_id_profissional(dic["id_profissional"])
+        horario.set_pago(dic.get("pago", False))
         return horario
         
